@@ -35,132 +35,13 @@
 
 ## Архитектура и поток обработки (Workflow)
 
-```mermaid
-flowchart TD
-    Start(["Telegram Trigger - Входящее сообщение"]) --> R_Get[("Redis - Чтение квоты quota")]
-
-    subgraph RateLimit ["1. Контроль суточного лимита"]
-        R_Get --> GW_Limit{"Лимит 20 и более?"}
-        GW_Limit -->|Да| Msg_Limit["Telegram - Лимит исчерпан"]
-        Msg_Limit --> EndLimit(("Конец"))
-    end
-
-    subgraph Auth ["2. Авторизация студента"]
-        GW_Limit -->|Нет| GW_Phone{"Прислан контакт?"}
-
-        GW_Phone -->|Да| DB_Phone[("Postgres - Поиск по phone_number")]
-        DB_Phone --> GW_AuthPhone{"Номер найден?"}
-        GW_AuthPhone -->|Нет| Msg_NoAuth["Telegram - Нет доступа"]
-        Msg_NoAuth --> EndNoAuth(("Конец"))
-        GW_AuthPhone -->|Да| DB_Bind[("Postgres - Привязка student_id")]
-        DB_Bind --> Msg_OkAuth["Telegram - Авторизация и меню"]
-        Msg_OkAuth --> EndAuth(("Конец"))
-
-        GW_Phone -->|Нет| DB_Id[("Postgres - Поиск по student_id")]
-        DB_Id --> GW_AuthId{"Авторизован?"}
-        GW_AuthId -->|Нет| Req_Phone["Telegram - Запрос контакта"]
-        Req_Phone --> EndReq(("Конец"))
-    end
-
-    subgraph Routing ["3. Маршрутизация Switch и 3 контура"]
-        GW_AuthId -->|Да| R_State[("Redis - Чтение состояния RAG")]
-        R_State --> SW{"Switch"}
-
-        SW -->|Кнопки SQL| SQL_Direct[("Postgres readonly - Расписание, Дедлайны, Задания, Посещаемость")]
-        SQL_Direct --> FormatSQL["Code - Форматирование ответа"]
-
-        SW -->|Кнопка RAG| R_Set[("Redis - Установка флага RAG")]
-        R_Set --> Msg_AskRAG["Telegram - Задайте вопрос по курсу"]
-        Msg_AskRAG --> EndAsk(("Конец"))
-
-        SW -->|Вопрос в режиме RAG| Qdrant["Qdrant Vector Store - Ollama bge-m3"]
-        Qdrant --> BuildCtx["Code - Сборка контекста"]
-        BuildCtx --> Chain["Basic LLM Chain - OpenRouter"]
-        Chain --> R_Del[("Redis - Сброс флага RAG")]
-
-        SW -->|Fallback| Agent["AI Agent - Тьютор с защитой от списывания"]
-        Agent -.-> LLM["OpenRouter Chat Model"]
-        Agent -.-> Mem[("Postgres Chat Memory")]
-    end
-
-    subgraph PostProcess ["4. Квота, ответ и логирование"]
-        FormatSQL --> R_Inc[("Redis - Increment quota")]
-        R_Del --> R_Inc
-        Agent --> R_Inc
-        R_Inc --> Msg_Ans["Telegram - Ответ с клавиатурой"]
-        Msg_Ans --> DB_Log[("Postgres writer - Запись в logs")]
-        DB_Log --> EndOk(("Конец"))
-    end
-
-    classDef event fill:#1f6feb,stroke:#58a6ff,color:#ffffff,font-weight:bold
-    classDef gateway fill:#d29922,stroke:#e3b341,color:#0d1117,font-weight:bold
-    classDef agent fill:#8957e5,stroke:#bc8cff,color:#ffffff,font-weight:bold
-    classDef errorEnd fill:#da3633,stroke:#f85149,color:#ffffff
-    classDef okEnd fill:#238636,stroke:#3fb950,color:#ffffff
-
-    class Start event
-    class GW_Limit,GW_Phone,GW_AuthPhone,GW_AuthId,SW gateway
-    class Agent,Chain agent
-    class EndLimit,EndNoAuth,EndReq errorEnd
-    class EndOk,EndAuth,EndAsk okEnd
-```
+![Архитектура и поток обработки](docs/workflow_diagram.svg)
 
 ---
 
 ## Схема базы данных (ER-диаграмма)
 
-```mermaid
-erDiagram
-    students {
-        BIGINT student_id UK "Telegram ID студента"
-        VARCHAR phone_number PK "Номер телефона"
-        SMALLINT id_of_group "Номер учебной группы"
-        SMALLINT limits "Счетчик запросов"
-    }
-
-    schedules {
-        SMALLINT id_of_lesson PK "ID занятия"
-        SMALLINT id_of_group "Номер группы"
-        VARCHAR topic "Тема занятия"
-        DATE start_date "Дата проведения"
-        SMALLINT duration "Длительность (мин)"
-        VARCHAR lecturer "Преподаватель"
-        VARCHAR link "Ссылка на занятие"
-    }
-
-    attendance {
-        BIGINT id PK "ID записи"
-        SMALLINT id_of_lesson FK "ID занятия"
-        BIGINT student_id FK "Telegram ID студента"
-        BOOLEAN was "Присутствовал"
-    }
-
-    deadlines {
-        SMALLINT id_of_task PK "ID задания"
-        DATE deadline "Дата дедлайна"
-    }
-
-    assignments {
-        SMALLINT id_of_task PK,FK "ID задания"
-        BIGINT id_of_student PK,FK "Telegram ID студента"
-        VARCHAR name "Название задания"
-        TEXT description "Описание задания"
-        VARCHAR status "Статус выполнения"
-        SMALLINT grade "Оценка"
-    }
-
-    logs {
-        BIGSERIAL id PK "ID записи"
-        TEXT question "Вопрос студента (анонимизировано)"
-        TEXT answer "Ответ бота"
-        TIMESTAMPTZ created_at "Время запроса"
-    }
-
-    students ||--o{ attendance : "student_id"
-    schedules ||--o{ attendance : "id_of_lesson"
-    students ||--o{ assignments : "id_of_student"
-    deadlines ||--o{ assignments : "id_of_task"
-```
+![ER-диаграмма базы данных](docs/er_diagram.svg)
 
 ### Ролевая модель (RBAC) и индексирование
 
@@ -191,7 +72,7 @@ erDiagram
 | `POST SQL: Дедлайн` *(JOIN 50k строк)* | 60 → 56 | 71 → **67** (−5.6%) | 84.4 → **75.6** (−10.5%) | 160 → **120** (−25.0%) | 210 → **188** (−10.5%) | 212 → **188** (−11.3%) | 0% |
 | `POST SQL: Расписание` *(1k строк)* | 73 → 73 | 71 → **68** (−4.2%) | 80.6 → **77.4** (−3.9%) | 170 → **120** (−29.4%) | 199 → 210 (+5.3%) | 199 → 214 (+7.5%) | 0% |
 | `POST SQL: Задания и оценки` *(50k строк)* | 68 → 76 | 73 → **72** (−1.4%) | 78.6 → 82.6 (+5.1%) | 120 → 150 (+25.0%) | 150 → 205 (+36.8%) | 153 → 205 (+34.0%) | 0% |
-| `GET /admin/stats` *(100k логов)* | 23 → 18 | 45 → **43** (−4.4%) | 49.5 → **48.5** (−1.9%) | 66 → 110 *(18 reqs)* | 117 → **110** (−6.0%) | 117 → **115** (−1.7%) | 0% |
+| `GET admin/stats` *(100k логов)* | 23 → 18 | 45 → **43** (−4.4%) | 49.5 → **48.5** (−1.9%) | 66 → 110 *(18 reqs)* | 117 → **110** (−6.0%) | 117 → **115** (−1.7%) | 0% |
 | **Итого (Aggregated)** | **289 → 292** | **72 → 68 (−5.6%)** | **79.3 → 76.1 (−4.1%)** | **140 → 130 (−7.1%)** | **200 → 190 (−5.0%)** | **212 → 214 (+0.9%)** | **0%** |
 
 **Ключевые наблюдения:**
@@ -236,8 +117,8 @@ Invoke-RestMethod -Uri "[http://127.0.0.1:5678/webhook/admin/reset-limit](http:/
 ### 1. Подготовка окружения
 
 ```bash
-git clone [https://github.com/fffcdf/Ai-agent-SAEP.git](https://github.com/fffcdf/Ai-agent-SAEP.git)
-cd Ai-agent-SAEP
+git clone [https://github.com/fffcdf/AI-Agent-Tutor.git](https://github.com/fffcdf/AI-Agent-Tutor.git)
+cd AI-Agent-Tutor
 cp .env.example .env
 ```
 

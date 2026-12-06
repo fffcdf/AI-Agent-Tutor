@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1200" height="800" fill="#ffffff"/>
+<text x="40" y="26" font-size="18" font-weight="bold" fill="#111827">Схема базы данных (ER-диаграмма)</text>
+<line x1="560" y1="120" x2="640" y2="120" stroke="#374151" stroke-width="2"/>
+<line x1="568" y1="112" x2="568" y2="128" stroke="#374151" stroke-width="2"/><line x1="574" y1="112" x2="574" y2="128" stroke="#374151" stroke-width="2"/>
+<line x1="624" y1="111" x2="640" y2="120" stroke="#374151" stroke-width="2"/><line x1="624" y1="129" x2="640" y2="120" stroke="#374151" stroke-width="2"/><line x1="624" y1="120" x2="640" y2="120" stroke="#374151" stroke-width="2"/><circle cx="618" cy="120" r="5" fill="#fff" stroke="#374151" stroke-width="2"/>
+<text x="600" y="112" font-size="11" text-anchor="middle" fill="#374151">student_id</text>
+<line x1="900" y1="186" x2="900" y2="300" stroke="#374151" stroke-width="2"/>
+<line x1="892" y1="292" x2="908" y2="292" stroke="#374151" stroke-width="2"/><line x1="892" y1="286" x2="908" y2="286" stroke="#374151" stroke-width="2"/>
+<line x1="891" y1="202" x2="900" y2="186" stroke="#374151" stroke-width="2"/><line x1="909" y1="202" x2="900" y2="186" stroke="#374151" stroke-width="2"/><line x1="900" y1="202" x2="900" y2="186" stroke="#374151" stroke-width="2"/><circle cx="900" cy="208" r="5" fill="#fff" stroke="#374151" stroke-width="2"/>
+<text x="908" y="247.0" font-size="11" fill="#374151">id_of_lesson</text>
+<line x1="300" y1="186" x2="300" y2="300" stroke="#374151" stroke-width="2"/>
+<line x1="308" y1="194" x2="292" y2="194" stroke="#374151" stroke-width="2"/><line x1="308" y1="200" x2="292" y2="200" stroke="#374151" stroke-width="2"/>
+<line x1="309" y1="284" x2="300" y2="300" stroke="#374151" stroke-width="2"/><line x1="291" y1="284" x2="300" y2="300" stroke="#374151" stroke-width="2"/><line x1="300" y1="284" x2="300" y2="300" stroke="#374151" stroke-width="2"/><circle cx="300" cy="278" r="5" fill="#fff" stroke="#374151" stroke-width="2"/>
+<text x="308" y="247.0" font-size="11" fill="#374151">id_of_student</text>
+<line x1="300" y1="502" x2="300" y2="600" stroke="#374151" stroke-width="2"/>
+<line x1="292" y1="592" x2="308" y2="592" stroke="#374151" stroke-width="2"/><line x1="292" y1="586" x2="308" y2="586" stroke="#374151" stroke-width="2"/>
+<line x1="291" y1="518" x2="300" y2="502" stroke="#374151" stroke-width="2"/><line x1="309" y1="518" x2="300" y2="502" stroke="#374151" stroke-width="2"/><line x1="300" y1="518" x2="300" y2="502" stroke="#374151" stroke-width="2"/><circle cx="300" cy="524" r="5" fill="#fff" stroke="#374151" stroke-width="2"/>
+<text x="308" y="555.0" font-size="11" fill="#374151">id_of_task</text>
+<rect x="40" y="40" width="520" height="146" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<path d="M40 74 V48 a8 8 0 0 1 8 -8 H552 a8 8 0 0 1 8 8 V74 Z" fill="#2563eb"/>
+<text x="54" y="63" font-size="15" font-weight="bold" fill="#fff">students</text>
+<text x="52" y="93" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BIGINT</text>
+<text x="152" y="93" font-size="13" font-weight="normal" fill="#111827">student_id</text>
+<text x="280" y="93" font-size="11" font-weight="bold" fill="#2563eb">UK</text>
+<text x="332" y="93" font-size="11" fill="#6b7280">Telegram ID студента</text>
+<rect x="41" y="102" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="121" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="152" y="121" font-size="13" font-weight="bold" fill="#111827">phone_number</text>
+<text x="280" y="121" font-size="11" font-weight="bold" fill="#2563eb">PK</text>
+<text x="332" y="121" font-size="11" fill="#6b7280">Номер телефона</text>
+<text x="52" y="149" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="152" y="149" font-size="13" font-weight="normal" fill="#111827">id_of_group</text>
+<text x="332" y="149" font-size="11" fill="#6b7280">Номер учебной группы</text>
+<rect x="41" y="158" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="177" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="152" y="177" font-size="13" font-weight="normal" fill="#111827">limits</text>
+<text x="332" y="177" font-size="11" fill="#6b7280">Счётчик запросов</text>
+<rect x="40" y="185" width="0" height="0"/>
+<rect x="640" y="40" width="520" height="146" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<path d="M640 74 V48 a8 8 0 0 1 8 -8 H1152 a8 8 0 0 1 8 8 V74 Z" fill="#16a34a"/>
+<text x="654" y="63" font-size="15" font-weight="bold" fill="#fff">attendance</text>
+<text x="652" y="93" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BIGINT</text>
+<text x="752" y="93" font-size="13" font-weight="bold" fill="#111827">id</text>
+<text x="880" y="93" font-size="11" font-weight="bold" fill="#16a34a">PK</text>
+<text x="932" y="93" font-size="11" fill="#6b7280">ID записи</text>
+<rect x="641" y="102" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="121" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="752" y="121" font-size="13" font-weight="normal" fill="#111827">id_of_lesson</text>
+<text x="880" y="121" font-size="11" font-weight="bold" fill="#16a34a">FK</text>
+<text x="932" y="121" font-size="11" fill="#6b7280">ID занятия</text>
+<text x="652" y="149" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BIGINT</text>
+<text x="752" y="149" font-size="13" font-weight="normal" fill="#111827">student_id</text>
+<text x="880" y="149" font-size="11" font-weight="bold" fill="#16a34a">FK</text>
+<text x="932" y="149" font-size="11" fill="#6b7280">Telegram ID студента</text>
+<rect x="641" y="158" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="177" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BOOLEAN</text>
+<text x="752" y="177" font-size="13" font-weight="normal" fill="#111827">was</text>
+<text x="932" y="177" font-size="11" fill="#6b7280">Присутствовал</text>
+<rect x="640" y="185" width="0" height="0"/>
+<rect x="40" y="300" width="520" height="202" rx="8" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+<path d="M40 334 V308 a8 8 0 0 1 8 -8 H552 a8 8 0 0 1 8 8 V334 Z" fill="#9333ea"/>
+<text x="54" y="323" font-size="15" font-weight="bold" fill="#fff">assignments</text>
+<text x="52" y="353" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="152" y="353" font-size="13" font-weight="bold" fill="#111827">id_of_task</text>
+<text x="280" y="353" font-size="11" font-weight="bold" fill="#9333ea">PK,FK</text>
+<text x="332" y="353" font-size="11" fill="#6b7280">ID задания</text>
+<rect x="41" y="362" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="381" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BIGINT</text>
+<text x="152" y="381" font-size="13" font-weight="bold" fill="#111827">id_of_student</text>
+<text x="280" y="381" font-size="11" font-weight="bold" fill="#9333ea">PK,FK</text>
+<text x="332" y="381" font-size="11" fill="#6b7280">Telegram ID студента</text>
+<text x="52" y="409" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="152" y="409" font-size="13" font-weight="normal" fill="#111827">name</text>
+<text x="332" y="409" font-size="11" fill="#6b7280">Название задания</text>
+<rect x="41" y="418" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="437" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">TEXT</text>
+<text x="152" y="437" font-size="13" font-weight="normal" fill="#111827">description</text>
+<text x="332" y="437" font-size="11" fill="#6b7280">Описание задания</text>
+<text x="52" y="465" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="152" y="465" font-size="13" font-weight="normal" fill="#111827">status</text>
+<text x="332" y="465" font-size="11" fill="#6b7280">Статус выполнения</text>
+<rect x="41" y="474" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="493" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="152" y="493" font-size="13" font-weight="normal" fill="#111827">grade</text>
+<text x="332" y="493" font-size="11" fill="#6b7280">Оценка</text>
+<rect x="40" y="501" width="0" height="0"/>
+<rect x="640" y="300" width="520" height="230" rx="8" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<path d="M640 334 V308 a8 8 0 0 1 8 -8 H1152 a8 8 0 0 1 8 8 V334 Z" fill="#ea580c"/>
+<text x="654" y="323" font-size="15" font-weight="bold" fill="#fff">schedules</text>
+<text x="652" y="353" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="752" y="353" font-size="13" font-weight="bold" fill="#111827">id_of_lesson</text>
+<text x="880" y="353" font-size="11" font-weight="bold" fill="#ea580c">PK</text>
+<text x="932" y="353" font-size="11" fill="#6b7280">ID занятия</text>
+<rect x="641" y="362" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="381" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="752" y="381" font-size="13" font-weight="normal" fill="#111827">id_of_group</text>
+<text x="932" y="381" font-size="11" fill="#6b7280">Номер группы</text>
+<text x="652" y="409" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="752" y="409" font-size="13" font-weight="normal" fill="#111827">topic</text>
+<text x="932" y="409" font-size="11" fill="#6b7280">Тема занятия</text>
+<rect x="641" y="418" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="437" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">DATE</text>
+<text x="752" y="437" font-size="13" font-weight="normal" fill="#111827">start_date</text>
+<text x="932" y="437" font-size="11" fill="#6b7280">Дата проведения</text>
+<text x="652" y="465" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="752" y="465" font-size="13" font-weight="normal" fill="#111827">duration</text>
+<text x="932" y="465" font-size="11" fill="#6b7280">Длительность (мин)</text>
+<rect x="641" y="474" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="493" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="752" y="493" font-size="13" font-weight="normal" fill="#111827">lecturer</text>
+<text x="932" y="493" font-size="11" fill="#6b7280">Преподаватель</text>
+<text x="652" y="521" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">VARCHAR</text>
+<text x="752" y="521" font-size="13" font-weight="normal" fill="#111827">link</text>
+<text x="932" y="521" font-size="11" fill="#6b7280">Ссылка на занятие</text>
+<rect x="640" y="529" width="0" height="0"/>
+<rect x="40" y="600" width="520" height="90" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<path d="M40 634 V608 a8 8 0 0 1 8 -8 H552 a8 8 0 0 1 8 8 V634 Z" fill="#dc2626"/>
+<text x="54" y="623" font-size="15" font-weight="bold" fill="#fff">deadlines</text>
+<text x="52" y="653" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">SMALLINT</text>
+<text x="152" y="653" font-size="13" font-weight="bold" fill="#111827">id_of_task</text>
+<text x="280" y="653" font-size="11" font-weight="bold" fill="#dc2626">PK</text>
+<text x="332" y="653" font-size="11" fill="#6b7280">ID задания</text>
+<rect x="41" y="662" width="518" height="28" fill="#f3f4f6"/>
+<text x="52" y="681" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">DATE</text>
+<text x="152" y="681" font-size="13" font-weight="normal" fill="#111827">deadline</text>
+<text x="332" y="681" font-size="11" fill="#6b7280">Дата дедлайна</text>
+<rect x="40" y="689" width="0" height="0"/>
+<rect x="640" y="600" width="520" height="146" rx="8" fill="#fff" stroke="#475569" stroke-width="2"/>
+<path d="M640 634 V608 a8 8 0 0 1 8 -8 H1152 a8 8 0 0 1 8 8 V634 Z" fill="#475569"/>
+<text x="654" y="623" font-size="15" font-weight="bold" fill="#fff">logs</text>
+<text x="652" y="653" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">BIGSERIAL</text>
+<text x="752" y="653" font-size="13" font-weight="bold" fill="#111827">id</text>
+<text x="880" y="653" font-size="11" font-weight="bold" fill="#475569">PK</text>
+<text x="932" y="653" font-size="11" fill="#6b7280">ID записи</text>
+<rect x="641" y="662" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="681" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">TEXT</text>
+<text x="752" y="681" font-size="13" font-weight="normal" fill="#111827">question</text>
+<text x="932" y="681" font-size="11" fill="#6b7280">Вопрос студента (анонимизировано)</text>
+<text x="652" y="709" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">TEXT</text>
+<text x="752" y="709" font-size="13" font-weight="normal" fill="#111827">answer</text>
+<text x="932" y="709" font-size="11" fill="#6b7280">Ответ бота</text>
+<rect x="641" y="718" width="518" height="28" fill="#f3f4f6"/>
+<text x="652" y="737" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#6b7280">TIMESTAMPTZ</text>
+<text x="752" y="737" font-size="13" font-weight="normal" fill="#111827">created_at</text>
+<text x="932" y="737" font-size="11" fill="#6b7280">Время запроса</text>
+<rect x="640" y="745" width="0" height="0"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMzM5ODNjNy1jMzQ2LTRmMGUtYmZjNy0yNzlmYzEyOWVhMzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMKlhmJZwCc5Yf/fq2wVkLEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZGUxODhkYS0zOTEwLTRlNTQtYjhmOS02MGE4M2VhOWQxZjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogVMx2CnU4pymiLSVlr86TgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg9B8bCQR/7Q8hMLECjR8ijtTE0GevbayIjFlsgUSwWmCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFrQ8dKj0ACRerMlzVWgvDYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIBDoloWADZPm6Lyniw9gEVE/6BWlXmGn3BcNaWpskarZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTa3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMzMzk4M2M3LWMzNDYtNGYwZS1iZmM3LTI3OWZjMTI5ZWEzMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkyMDYwNzU1LWJiMWEtNGQ5NS1iNTQ1LWE5ZjcwNmQyMTAxMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD0HxsJBH/tDyEwsQKNHyKO1MTQZ69trIiMWWyBRLBaYKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7VPST4i17R2V2m2nC/2c5woO459+Mnye1SV7MdeJuuyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0jTvAOV+BhlIjj5SWzzhXayiHqfQ4BYiUgNzzBLNN3l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIU1ZQCJqE23itXwElYcRsYoIsgwAJmRZepKpoX3vTVav6PnOeapSOvIlRDP3DB+SFlZ0obIkNiT4VM0Fk6pQ/o=</c2pa:manifest></metadata></svg>
