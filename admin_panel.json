@@ -1,0 +1,483 @@
+{
+  "name": "Admin panel",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public",
+          "cachedResultName": "public",
+          "cachedResultUrl": ""
+        },
+        "table": {
+          "__rl": true,
+          "value": "logs",
+          "mode": "list",
+          "cachedResultName": "logs"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5d11ca26-7fd8-4d9f-8245-69a06ac2e7b4",
+      "name": "Select rows from a table",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "NGMc3fQRjArkV9Tw",
+          "name": "tutor_readonly"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "logs.csv",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "21da52a5-ed66-4b27-9d37-10a24a872e8d",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Disposition",
+                "value": "attachment; filename=\"logs.csv\""
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "7d9c0a58-2acb-4284-8151-525aa98cc450",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    COUNT(*)::int AS total_messages,\n    COUNT(*) FILTER (WHERE created_at >= CURRENT_DATE)::int AS today_messages,\n    (SELECT COUNT(*)::int FROM public.students WHERE student_id IS NOT NULL) AS authorized_students\nFROM public.logs;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        448,
+        208
+      ],
+      "id": "adcadf98-2929-4032-8956-0ace0807acb8",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "vXf2dWLPNai4JmCr",
+          "name": "tutor writer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        208
+      ],
+      "id": "621180a1-338f-4e03-a8a6-572e8cb2ccc2",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"ok\",\n  \"deleted_key\": \"quota:{{ $('admin/reset-limit').first().json.body.student_id }}:{{ $now.toFormat('yyyy-MM-dd') }}\",\n  \"message\": \"Limit reset\"\n}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        656,
+        400
+      ],
+      "id": "1e4ec96c-1b0d-4b9d-b85d-0c36c53519b2",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 1 AS db_ok;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        432,
+        704
+      ],
+      "id": "3554e683-90f8-4514-acb4-9cc0e9911638",
+      "name": "Execute a SQL query1",
+      "credentials": {
+        "postgres": {
+          "id": "NGMc3fQRjArkV9Tw",
+          "name": "tutor_readonly"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"ok\",\n  \"postgres\": \"up\",\n  \"redis\": \"up\",\n  \"timestamp\": \"{{ $now.toISO() }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        864,
+        704
+      ],
+      "id": "bc7b2452-458d-4ba9-b12f-f6ebf0ae597e",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "path": "admin/logs",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "82f62f48-4af3-44e0-bf11-158a12d113b6",
+      "name": "admin/logs",
+      "webhookId": "3b3172f2-9114-4254-a7c7-bb256ef600ec",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "XMNI3c2dvLnyquJt",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "admin/stats",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        208
+      ],
+      "id": "64769aaa-dadd-475b-bb52-1816b45319d2",
+      "name": "admin/stats",
+      "webhookId": "b97a16ce-71c9-440a-9d0a-913ba5c73c8b",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "XMNI3c2dvLnyquJt",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c03dd266-78e2-487e-9933-203a92843467",
+              "leftValue": "={{ $json.body.student_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        208,
+        448
+      ],
+      "id": "957b9d59-e586-4d49-86f8-fe5f24cc63ce",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\": \"error\", \"message\": \"student_id is required\"}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        560
+      ],
+      "id": "ab01a806-7afe-4643-bb40-9b29854c5d81",
+      "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "=quota:{{ $('admin/reset-limit').first().json.body.student_id }}:{{ $now.toFormat('yyyy-MM-dd') }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        448,
+        384
+      ],
+      "id": "cd8ae92c-9cf6-48cc-9d68-6c9a35c8b8ad",
+      "name": "Сброс лимита",
+      "credentials": {
+        "redis": {
+          "id": "fxY7qczJBrQxI59d",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        656,
+        704
+      ],
+      "id": "27a699a7-a697-4c26-997d-2930c7094d52",
+      "name": "Информация",
+      "credentials": {
+        "redis": {
+          "id": "fxY7qczJBrQxI59d",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "health",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        704
+      ],
+      "id": "5929487c-9c3a-4e4a-b356-fc3eee1ee5ab",
+      "name": "health",
+      "webhookId": "4dcaff48-7f0a-493c-bb4b-2bcd12642726"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/reset-limit",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        400
+      ],
+      "id": "64279c3a-7404-43bb-b179-749e72de6457",
+      "name": "admin/reset-limit",
+      "webhookId": "86d37caa-26be-4fb3-bc99-5e68e03d77a2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "XMNI3c2dvLnyquJt",
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Select rows from a table": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query1": {
+      "main": [
+        [
+          {
+            "node": "Информация",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "admin/logs": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "admin/stats": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Сброс лимита",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сброс лимита": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Информация": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "health": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "admin/reset-limit": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dec83b37-15d8-4e51-876c-13ae6cce61b7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4fa52853943936adfd69ad15615fac4e365c9701badfbbedbfd06dcf95dd8cef"
+  },
+  "nodeGroups": [],
+  "id": "ASEaDipshlE8iIjW",
+  "tags": []
+}
